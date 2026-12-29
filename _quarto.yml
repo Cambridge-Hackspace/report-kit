@@ -1,0 +1,6 @@
+# Lets `quarto render` (and `make examples`) find the extensions from the repo root.
+project:
+  type: default
+  output-dir: out
+  render:
+    - examples/*.qmd

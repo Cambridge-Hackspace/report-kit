@@ -1,0 +1,17 @@
+title: Cambridge Hackspace PDF slides
+author: Cambridge Hackspace
+version: 0.1.0
+quarto-required: ">=1.6.0"
+contributes:
+  formats:
+    # A 16:9 deck as a PDF: format: hackspace-slides-typst
+    typst:
+      lang: en-US
+      date-format: long
+      filters:
+        - ../hackspace/hackspace.lua
+      font-paths:
+        - ../hackspace/fonts
+      template-partials:
+        - typst-template.typ
+        - typst-show.typ

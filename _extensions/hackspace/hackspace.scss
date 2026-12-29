@@ -1,0 +1,245 @@
+// Cambridge Hackspace reveal.js theme: the workshop look of the PDF slides
+// (hackspace.typ, slides()) in the browser. Colors are the ones in
+// hackspace.typ's `hs` table; tests/check.sh fails if any of them drifts.
+//
+// Quarto layers the theme files' defaults in reverse order, so the defaults
+// below use literal values only. fonts.scss and marks.scss are generated
+// (tools/gen-scss.py).
+
+/*-- scss:defaults --*/
+$hs-red: #C34E4B !default;
+$hs-blue: #3D84AF !default;
+$hs-gold: #D8A300 !default;
+$hs-green: #89B108 !default;
+$hs-red-light: #E58784 !default;
+$hs-blue-light: #7FB6D8 !default;
+$hs-ground: #161B20 !default;
+$hs-plate: #222A31 !default;
+$hs-edge: #3B4751 !default;
+$hs-label: #101417 !default;
+$hs-text: #E8ECEE !default;
+$hs-soft: #A9B4BC !default;
+
+$body-bg: #161B20;
+$body-color: #E8ECEE;
+$text-muted: #A9B4BC;
+$link-color: #7FB6D8;
+$selection-bg: #3D84AF;
+$font-family-sans-serif: "Archivo", system-ui, sans-serif;
+$font-family-monospace: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+$presentation-font-size-root: 34px;
+$presentation-line-height: 1.4;
+$presentation-heading-font: "Archivo 68", "Archivo", system-ui, sans-serif;
+$presentation-heading-color: #FFFFFF;
+$presentation-heading-font-weight: 900;
+$presentation-heading-text-transform: uppercase;
+$presentation-heading-letter-spacing: 0.005em;
+$presentation-heading-line-height: 0.95;
+$presentation-h1-font-size: 3.2em;
+$presentation-h2-font-size: 1.9em;
+$presentation-h3-font-size: 0.7em;
+$presentation-list-bullet-color: #A9B4BC;
+$code-block-bg: #222A31;
+$code-block-border-color: #3B4751;
+$code-color: #E8ECEE;
+$code-bg: #222A31;
+$table-border-color: #3B4751;
+$border-color: #3B4751;
+
+/*-- scss:rules --*/
+$hs-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+
+@mixin hs-label-type($size: 0.7em) {
+  font-family: $hs-mono;
+  font-weight: 700;
+  font-size: $size;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+// Four equal segments with 6px gaps. Each color is its own image, a quarter of
+// the width less the gaps; positions 0, 1/3, 2/3 and 1 of the free space then
+// put exactly one gap between neighbours.
+@mixin hs-stripe($h: 8px) {
+  content: "";
+  display: block;
+  height: $h;
+  background-image: linear-gradient($hs-red, $hs-red), linear-gradient($hs-blue, $hs-blue),
+    linear-gradient($hs-gold, $hs-gold), linear-gradient($hs-green, $hs-green);
+  background-size: calc(25% - 4.5px) 100%;
+  background-position: 0 0, 33.3333% 0, 66.6667% 0, 100% 0;
+  background-repeat: no-repeat;
+}
+
+.reveal {
+  ul { list-style: none; }
+  ul > li { position: relative; }
+  ul > li::before {
+    content: "▪";
+    color: $hs-soft;
+    position: absolute;
+    left: -1em;
+  }
+  h3 {
+    @include hs-label-type(0.62em);
+    color: $hs-soft;
+    font-family: $hs-mono;
+  }
+  .slides section h2 { margin-bottom: 0.7em; }
+  table {
+    font-variant-numeric: tabular-nums;
+    border-collapse: collapse;
+    width: 100%;
+    th {
+      @include hs-label-type(0.62em);
+      background: $hs-label;
+      color: $hs-text;
+      border-bottom: none;
+    }
+    td { border-bottom: 1px solid $hs-edge; }
+  }
+  .footer, .slide-number {
+    @include hs-label-type(16px);
+    color: $hs-soft;
+    font-weight: 400;
+  }
+  .slide-number { background: transparent; }
+}
+
+// Title slide: the logo top right, title low, the four-color stripe under it.
+#title-slide {
+  text-align: left;
+  height: 100%;
+  &::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 150px;
+    height: 150px;
+    background: url($hs-logo) center / contain no-repeat;
+  }
+  .title {
+    font-size: 3.6em;
+    margin-top: 4.2em;
+    &::after { @include hs-stripe(8px); margin-top: 0.12em; }
+  }
+  .subtitle { color: $hs-soft; font-family: "Archivo", sans-serif; font-weight: 400; text-transform: none; font-size: 1.1em; }
+  .quarto-title-authors, .date {
+    @include hs-label-type(0.55em);
+    color: $hs-soft;
+    font-weight: 400;
+    justify-content: flex-start;
+    margin: 0;
+  }
+  .quarto-title-author-name, .quarto-title-author { font-size: inherit; margin: 0; padding: 0; }
+}
+
+// Section slides (a # heading): the title low on the slide, over the stripe.
+.reveal .slides section.title-slide.level1:not(#title-slide) {
+  h1 {
+    margin-top: 3.5em;
+    &::before { content: "Section"; display: block; @include hs-label-type(0.18em); color: $hs-soft; margin-bottom: 0.4em; }
+    &::after { @include hs-stripe(8px); margin-top: 0.15em; }
+  }
+}
+
+// Quarto's footer rule is div-qualified; match it to win.
+div.reveal div.footer { text-align: left; left: 48px; right: auto; }
+
+// ---- the pieces (hackspace.lua turns the Markdown into these classes)
+
+.reveal .tape {
+  @include hs-label-type(0.62em);
+  background: $hs-label;
+  color: $hs-text;
+  padding: 0.3em 0.55em 0.25em;
+  border-radius: 2px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 1px 0 rgba(0, 0, 0, 0.45);
+  white-space: nowrap;
+}
+
+.reveal .status, .reveal .tag {
+  @include hs-label-type(0.6em);
+  padding: 0.25em 0.55em 0.2em;
+  border-radius: 2px;
+  border: 1.5px solid currentColor;
+  white-space: nowrap;
+  &.done, &.green { color: $hs-green; background: rgba($hs-green, 0.18); }
+  &.active, &.blue { color: $hs-blue-light; background: rgba($hs-blue, 0.18); }
+  &.open, &.waiting, &.gold { color: $hs-gold; background: rgba($hs-gold, 0.18); }
+  &.blocked, &.overdue, &.red { color: $hs-red-light; background: rgba($hs-red, 0.18); }
+}
+.reveal .kind {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.15em;
+  background: center / contain no-repeat;
+  &.wood { background-image: url($hs-mark-wood); }
+  &.code { background-image: url($hs-mark-code); }
+  &.elec { background-image: url($hs-mark-elec); }
+  &.craft { background-image: url($hs-mark-craft); }
+}
+
+.reveal .stats {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 4), 1fr);
+  gap: 0.8em;
+  margin-bottom: 0.8em;
+}
+.reveal .stat {
+  border-top: 5px solid $hs-text;
+  padding-top: 0.4em;
+  &.wood { border-top-color: $hs-red; }
+  &.code { border-top-color: $hs-blue; }
+  &.elec { border-top-color: $hs-gold; }
+  &.craft { border-top-color: $hs-green; }
+  p { margin: 0; }
+  .value {
+    display: block;
+    font-family: "Archivo 68", "Archivo", sans-serif;
+    font-weight: 900;
+    font-size: 2.5em;
+    line-height: 1;
+    color: #FFFFFF;
+    font-variant-numeric: tabular-nums;
+  }
+  .caption { display: block; @include hs-label-type(0.62em); color: $hs-text; margin-top: 0.5em; }
+  .note { display: block; font-size: 0.7em; color: $hs-soft; }
+}
+
+.reveal .panel {
+  background: $hs-plate;
+  border: 1px solid $hs-edge;
+  border-radius: 3px;
+  padding: 0.8em 1em;
+  margin: 0;
+  .panel-head { margin-bottom: 0.5em; }
+  .panel-head p { margin: 0; display: flex; align-items: center; gap: 0.4em; }
+  .kind { width: 1.15em; height: 1.15em; }
+  > p:last-child, > ul:last-child { margin-bottom: 0; }
+}
+// Panels side by side: ::: panels.
+.reveal .panels {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 3), 1fr);
+  gap: 0.8em;
+  align-items: start;
+}
+
+.reveal .key-dates {
+  margin-bottom: 0.8em;
+  display: grid;
+  grid-template-columns: repeat(var(--n, 4), 1fr);
+  gap: 0.6em;
+  .date-card {
+    background: $hs-plate;
+    border: 1px solid $hs-edge;
+    border-top: 4px solid $hs-text;
+    padding: 0.6em 0.7em;
+    font-size: 0.85em;
+    p { margin: 0; }
+  }
+  .when { font-family: $hs-mono; font-weight: 700; text-transform: uppercase; color: #FFFFFF; font-size: 0.85em; margin-bottom: 0.2em; }
+}

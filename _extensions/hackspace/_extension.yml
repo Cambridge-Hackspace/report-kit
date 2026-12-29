@@ -1,0 +1,37 @@
+title: Cambridge Hackspace
+author: Cambridge Hackspace
+version: 0.1.0
+quarto-required: ">=1.6.0"
+contributes:
+  formats:
+    common:
+      lang: en-US
+      date-format: long
+      filters:
+        - hackspace.lua
+    # Printed reports: format: hackspace-typst
+    typst:
+      papersize: us-letter
+      font-paths:
+        - fonts
+      template-partials:
+        - typst-template.typ
+        - typst-show.typ
+    # Slides in the browser: format: hackspace-revealjs
+    revealjs:
+      theme:
+        - fonts.scss
+        - marks.scss
+        - hackspace.scss
+      width: 1600
+      height: 900
+      margin: 0.06
+      center: false
+      slide-number: c/t
+      transition: none
+      menu: false
+      html-math-method: plain
+      footer: "Cambridge Hackspace"
+    # Editable PowerPoint: format: hackspace-pptx
+    pptx:
+      reference-doc: reference.pptx

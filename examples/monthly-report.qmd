@@ -1,0 +1,60 @@
+---
+kicker: Monthly report
+title: The space in December
+subtitle: Members, tools and the year ahead
+date: 2027-01-05
+author: Board of directors
+format: hackspace-typst
+---
+
+::: stats
+::: {.stat value="84" caption="Members" note="6 joined, 2 left" kind="wood"}
+:::
+::: {.stat value="31" caption="Inductions" note="laser and bandsaw lead" kind="code"}
+:::
+::: {.stat value="212" caption="Visits" note="card sign-ins" kind="elec"}
+:::
+::: {.stat value="9" caption="Workshops" note="3 open to the public" kind="craft"}
+:::
+:::
+
+::: {.panel title="The short version"}
+- Membership grew for the fourth month running.
+- The laser tube was replaced; the laser is back in service.
+- Two decisions need a board vote at the January meeting.
+:::
+
+# Tools
+
+Markdown tables pick up the kit's table style on their own.
+
+| Tool                            | Status                      | Note                                 |
+|---------------------------------|-----------------------------|--------------------------------------|
+| []{.kind .wood} Bandsaw         | []{.status .done}           | Blade and guides replaced.           |
+| []{.kind .elec} 3D printers     | []{.status .active}         | One of three waiting on a hot end.   |
+| []{.kind .craft} Sewing machines| [Booked]{.status .open}     | Servicing in January.                |
+| []{.kind .code} Members' server | []{.status .blocked}        | Waiting on the new switch.           |
+
+# Coming up
+
+::: key-dates
+Tue Jan 6
+: Project night, open to everyone.
+
+Sat Jan 10
+: Laser induction, four places.
+
+Tue Jan 13
+: Board meeting.
+:::
+
+# Notes
+
+Body text is Archivo; **strong text** is Archivo Bold; `code` is JetBrains Mono.
+Ask at the front desk for [Wood shop]{.tape} keys.
+
+::: {.callout-note}
+Quarto's own callouts still work alongside the kit.
+:::
+
+Every figure in this report is invented to show the layout.

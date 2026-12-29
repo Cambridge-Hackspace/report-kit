@@ -1,0 +1,69 @@
+---
+kicker: Members' meeting
+title: The year ahead
+subtitle: What we built in 2026 and what comes next
+date: 2027-01-13
+author: Cambridge Hackspace board
+format:
+  hackspace-revealjs: default
+  hackspace-slides-typst: default
+  hackspace-pptx: default
+---
+
+# 2026 in review
+
+## What we built
+
+::: stats
+::: {.stat value="84" caption="Members" kind="wood"}
+:::
+::: {.stat value="31" caption="Inductions" kind="code"}
+:::
+::: {.stat value="212" caption="Visits in Dec" kind="elec"}
+:::
+::: {.stat value="9" caption="Workshops" kind="craft"}
+:::
+:::
+
+- A rebuilt wood shop, with dust extraction on every tool.
+- Card sign-in at the front door.
+- Monthly workshops, three of them open to the public.
+
+## The tools
+
+| Tool                             | Status              | Next              |
+|----------------------------------|---------------------|-------------------|
+| []{.kind .wood} Laser cutter     | []{.status .done}   | Second trainer    |
+| []{.kind .elec} 3D printers      | []{.status .active} | Hot end on order  |
+| []{.kind .code} Members' server  | []{.status .blocked}| New switch        |
+
+# What comes next
+
+## Three proposals
+
+:::: panels
+::: {.panel title="Saturdays" kind="wood"}
+Open at 9 a.m. until March, as a trial.
+:::
+::: {.panel title="Training" kind="code"}
+A second laser trainer to halve the wait.
+:::
+::: {.panel title="Craft corner" kind="craft"}
+A permanent home for the sewing machines.
+:::
+::::
+
+## Dates
+
+::: key-dates
+Sat Jan 10
+: Laser induction.
+
+Tue Jan 13
+: Board meeting.
+
+Sat Jan 24
+: Intro to soldering.
+:::
+
+Every figure in this deck is invented to show the layout.

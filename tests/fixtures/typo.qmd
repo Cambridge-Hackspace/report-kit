@@ -1,0 +1,8 @@
+---
+title: A typo must stop the render
+format: hackspace-typst
+---
+
+The status below is misspelled; the kit refuses to guess.
+
+[]{.status .dnoe}

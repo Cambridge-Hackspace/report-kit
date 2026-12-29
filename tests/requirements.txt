@@ -1,0 +1,5 @@
+# What tests/check.sh and the generators need. Pinned: fonts.scss is compared
+# byte for byte with a fresh build, and WOFF2 bytes depend on these versions.
+fonttools==4.69.1
+brotli==1.2.1
+pypdf==7.4.2

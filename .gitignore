@@ -1,0 +1,17 @@
+# Rendered output: rebuilt from source, never committed
+out/
+*.pdf
+*.html
+*.pptx
+!_extensions/hackspace/reference.pptx
+*_files/
+.quarto/
+/.quarto/
+**/*.quarto_ipynb
+# Quarto's intermediate Typst beside a rendered .qmd (hand-written .typ files are kept)
+examples/monthly-report.typ
+examples/members-meeting.typ
+_quarto_internal_scss_error.scss
+__pycache__/
+*.py[cod]
+.DS_Store
